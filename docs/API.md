@@ -93,6 +93,25 @@ Application body:
 
 Course code, level and both times are required; `note` ≤ 500 characters. Refused with `409` when: it is the applicant's own group, they already have a request that isn't cancelled, the group is full or cancelled, or the meeting has ended. Deciding a request that is not `PENDING` answers `409 "Join request is already accepted"` (or rejected / cancelled).
 
+### Courses and tasks (signed in)
+
+A student's own to-do list, grouped by course. Another student's course answers `404`.
+
+| Method and path | Body | Answer |
+| --- | --- | --- |
+| `GET /api/users/{userId}/courses` | – | The user's courses `[{ id, name, description }]` |
+| `GET /api/users/{userId}/courses/{courseId}` | – | One course |
+| `POST /api/users/{userId}/courses` | `{ "name": "MATH 161", "description": "Calculus" }` | `201` the course |
+| `PUT /api/users/{userId}/courses/{courseId}` | same as create | The updated course |
+| `DELETE /api/users/{userId}/courses/{courseId}` | – | `204`; its tasks are deleted too |
+| `GET /api/users/{userId}/courses/{courseId}/tasks` | – | `[{ id, title, description, status, courseId }]` |
+| `GET /api/users/{userId}/courses/{courseId}/tasks/{taskId}` | – | One task |
+| `POST /api/users/{userId}/courses/{courseId}/tasks` | `{ "title": "Homework 1", "description": "…" }` | `201` the task, status `TODO` |
+| `PUT /api/users/{userId}/courses/{courseId}/tasks/{taskId}` | `{ "title": "Homework 1", "description": "…", "status": "DONE" }` | The updated task |
+| `DELETE /api/users/{userId}/courses/{courseId}/tasks/{taskId}` | – | `204` |
+
+Rules: name and title required, ≤ 255; description ≤ 2000. `status`: `TODO`, `DONE`.
+
 ### Compatibility score
 
 Each part is 0–100; the total is `0.4·subject + 0.3·time + 0.2·level + 0.1·preferences`, rounded.
