@@ -196,9 +196,9 @@ Setting it up from zero (accounts, Blueprint, secrets) and rolling back: [`docs/
 | Member | Role |
 | --- | --- |
 | Arlan Akylbekov | Product Manager: coordination, SRS, Trello |
-| Alisher Kanadil | Frontend Developer: React pages, API integration |
+| Agabek Segizbay | Frontend Developer: React pages, API integration |
 | Yelnar Mamirkhanov | Backend Developer: API, database, business rules |
-| Agabek Segizbay | Backend Support and QA owner: validation, test runs |
-| Bakdaulet Sultanbekov | Designer: user flows, wireframes, Figma |
+| Bekenova Dina | Backend Support and QA owner: validation, test runs |
+| Murat Sungkar | Designer: user flows, wireframes, Figma |
 
 Contact: `<student ID>@sdu.edu.kz` — see the [Team Charter](docs/Team_Charter.md).
