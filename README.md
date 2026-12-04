@@ -8,7 +8,7 @@ Built by the **Study Devs** team for the SOE 205 Capstone Project.
 | --- | --- |
 | Production | https://studymate-edrp.onrender.com *(goes live after the first release deploy, see [Deployment](#deployment))* |
 | Staging | https://studymate-staging.onrender.com |
-| Release | [`v0.9-beta`](https://github.com/aliwer-qanadil/studymate/releases/tag/v0.9-beta) — [release notes](docs/RELEASE_NOTES.md) |
+| Release | `v0.9-beta` — [release notes](docs/RELEASE_NOTES.md) |
 | Code freeze | **From 25 November 2026.** Only fixes for bugs logged in GitHub Issues are merged until the final defense ([rules](CONTRIBUTING.md#code-freeze)). |
 
 ![Browse page](docs/screenshots/browse.png)
@@ -85,7 +85,7 @@ The browser only ever talks to the website's address; nginx forwards `/api` to t
 You need **Git** and **Docker Desktop** (or Docker Engine with Compose v2). Nothing else: Java, Node and PostgreSQL run inside containers.
 
 ```bash
-git clone https://github.com/aliwer-qanadil/studymate.git
+git clone https://github.com/segizbayagabek/studymate.git
 cd studymate
 docker compose up --build        # first build takes 3–6 minutes
 ```
