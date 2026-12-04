@@ -40,7 +40,8 @@ services:
       MAIL_PORT: ${MAIL_PORT:-587}
       MAIL_USERNAME: ${MAIL_USERNAME:-${GMAIL_USER:-}}
       MAIL_PASSWORD: ${MAIL_PASSWORD:-${GMAIL_APP_PASSWORD:-}}
-      MAIL_FROM: ${MAIL_FROM:-}
+      # Sender address. Falls back to the SMTP login: an empty MAIL_FROM here would hide that default from Spring
+      MAIL_FROM: ${MAIL_FROM:-${MAIL_USERNAME:-${GMAIL_USER:-}}}
       BREVO_API_KEY: ${BREVO_API_KEY:-}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:3000}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
