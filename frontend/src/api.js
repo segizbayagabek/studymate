@@ -154,3 +154,42 @@ export function isPast(group) {
   const day = String(today.getDate()).padStart(2, "0");
   return group.meetingDate < today.getFullYear() + "-" + month + "-" + day;
 }
+
+// ---- Courses and tasks (a student's own to-do list) ----
+export function getCourses(userId) {
+  return request("GET", "/api/users/" + userId + "/courses");
+}
+
+export function createCourse(userId, course) {
+  return request("POST", "/api/users/" + userId + "/courses", course);
+}
+
+export function deleteCourse(userId, courseId) {
+  return request("DELETE", "/api/users/" + userId + "/courses/" + courseId);
+}
+
+export function getTasks(userId, courseId) {
+  return request("GET", "/api/users/" + userId + "/courses/" + courseId + "/tasks");
+}
+
+export function createTask(userId, courseId, task) {
+  return request("POST", "/api/users/" + userId + "/courses/" + courseId + "/tasks", task);
+}
+
+// task = { title, description, status }
+export function updateTask(userId, courseId, taskId, task) {
+  return request("PUT", "/api/users/" + userId + "/courses/" + courseId + "/tasks/" + taskId, task);
+}
+
+export function deleteTask(userId, courseId, taskId) {
+  return request("DELETE", "/api/users/" + userId + "/courses/" + courseId + "/tasks/" + taskId);
+}
+
+// AI: the server asks OpenAI to split the assignment into steps. Nothing is saved yet.
+// Answers [{ title, description, estimatedMinutes, suggestedDate }]
+export function breakDownAssignment(userId, courseId, assignment, deadline) {
+  return request("POST", "/api/users/" + userId + "/courses/" + courseId + "/tasks/breakdown", {
+    assignment,
+    deadline: deadline || null,
+  });
+}

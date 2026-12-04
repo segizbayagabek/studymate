@@ -10,6 +10,7 @@ const links = [
   { label: t("navbar.create"), to: "/create" },
   { label: t("navbar.myGroups"), to: "/groups" },
   { label: t("navbar.requested"), to: "/requested" },
+  { label: t("navbar.tasks"), to: "/tasks" },
   { label: t("navbar.profile"), to: "/profile" },
 ];
 

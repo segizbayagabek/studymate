@@ -136,6 +136,8 @@ Locally, set them in `.env` (git-ignored; template: [`.env.example`](.env.exampl
 | `DATABASE_URL` | API | In the cloud | – | `postgres://user:password@host:5432/db?sslmode=require`, as Neon or Render give it |
 | `SPRING_DATASOURCE_URL`, `_USERNAME`, `_PASSWORD` | API | – | – | JDBC alternative to `DATABASE_URL` (Docker Compose uses these) |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | API, Compose | – | `localhost`, `5432`, `studymate`, `studymate`, `studymate` | Separate parts, used when no URL is given |
+| `OPENAI_API_KEY` | API | For the AI helper | – | OpenAI key for "Break an assignment into steps" on the Tasks page. Without it the rest of the app works and the helper answers 503 |
+| `OPENAI_MODEL` | API | – | `gpt-4.1-mini` | OpenAI model for the AI helper |
 | `MAIL_PROVIDER` | API | – | `auto` | `smtp`, `brevo`, `log` (print codes to the log; local only), or `auto` (= `smtp` if `MAIL_USERNAME` is set, else `log`) |
 | `MAIL_USERNAME`, `MAIL_PASSWORD` | API | For `smtp` | – | SMTP login. `GMAIL_USER` / `GMAIL_APP_PASSWORD` also work |
 | `MAIL_HOST`, `MAIL_PORT` | API | – | `smtp.gmail.com`, `587` | SMTP server |

@@ -109,6 +109,7 @@ A student's own to-do list, grouped by course. Another student's course answers 
 | `POST /api/users/{userId}/courses/{courseId}/tasks` | `{ "title": "Homework 1", "description": "…" }` | `201` the task, status `TODO` |
 | `PUT /api/users/{userId}/courses/{courseId}/tasks/{taskId}` | `{ "title": "Homework 1", "description": "…", "status": "DONE" }` | The updated task |
 | `DELETE /api/users/{userId}/courses/{courseId}/tasks/{taskId}` | – | `204` |
+| `POST /api/users/{userId}/courses/{courseId}/tasks/breakdown` | `{ "assignment": "…", "deadline": "2026-12-12" }` (deadline optional) | AI suggestions, **not saved**: `[{ title, description, estimatedMinutes, suggestedDate }]`. `503` without `OPENAI_API_KEY`, `429` after 20 calls per hour |
 
 Rules: name and title required, ≤ 255; description ≤ 2000. `status`: `TODO`, `DONE`.
 
